@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Ticket</title>
+</head>
+<body>
+  <h1>Create a Ticket</h1>
+  <form id="ticketForm">
+    <label>Email:</label><br>
+    <input type="email" name="email" required><br><br>
+
+    <label>Subject:</label><br>
+    <input type="text" name="subject" required><br><br>
+
+    <label>Priority:</label><br>
+    <select name="priority">
+      <option>Low</option>
+      <option>Medium</option>
+      <option>High</option>
+    </select><br><br>
+
+    <button type="submit">Submit Ticket</button>
+  </form>
+
+  <div id="response"></div>
+
+  <script>
+    const form = document.getElementById("ticketForm");
+    const responseDiv = document.getElementById("response");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData);
+
+      try {
+        const res = await fetch("/api/tickets", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        const result = await res.json();
+        responseDiv.innerText = "Ticket created: " + JSON.stringify(result);
+      } catch (err) {
+        responseDiv.innerText = "Error: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
